@@ -182,8 +182,9 @@ body,canvas{user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
+<div id="loading" style="position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(#171b50,#2a2362);color:#ffe3a3;font-weight:800;font-size:18px">よみこみ中…</div>
 <canvas id="game"></canvas>
-<noscript><p>「なぎさの冒険」は、押しているあいだだけ橋がのびる、無料のブラウザゲームです。遊ぶには JavaScript を有効にしてください。<a href="guide.html">遊び方</a></p></noscript>
+<noscript><style>#loading{display:none!important}</style><p>「なぎさの冒険」は、押しているあいだだけ橋がのびる、無料のブラウザゲームです。遊ぶには JavaScript を有効にしてください。<a href="guide.html">遊び方</a></p></noscript>
 <div id="pops"><div id="hit" hidden><div class="hbar"></div><b></b></div></div>
 <div id="cutin"><div class="rays"><i></i></div><div class="band"><i></i></div><div class="who"><div><img src="images/success1.webp" alt=""><b></b></div></div><div class="flash"></div></div>
 <div id="startfx"><b>START!</b></div>
@@ -192,7 +193,7 @@ body,canvas{user-select:none;-webkit-user-select:none}
   <div id="timebox"><div id="timeText">のこり 60 秒</div><div id="bar"><i></i></div></div>
   <div id="record" class="pill"><span>スコア</span><b id="score">0pt / 0m</b><span>ベスト</span><b id="best">0pt / 0m</b></div>
 </div>
-<div id="overlay"><div class="card" id="card"></div></div>
+<div id="overlay" class="hide"><div class="card" id="card"></div></div>
 <button id="quitBtn" type="button" hidden>やめる</button>
 <div id="quitAsk" role="dialog" aria-label="やめますか？" hidden><div class="scard"><h1>やめますか？</h1><p>トップページにもどります</p><div class="row"><button id="quitNo" type="button">つづける</button><button id="quitYes" type="button">やめる</button></div></div></div>
 <button id="bgmBtn" class="off" type="button" aria-pressed="false">BGM OFF</button>
@@ -1337,7 +1338,7 @@ document.addEventListener('visibilitychange', () => { if (ac) { if (document.hid
 
 const preload = ['success1', 'success2', 'success3', 'fail1', 'fail2'].map(n => { const i = new Image(); i.src = 'images/' + n + '.webp'; return i; });
 if (HAS3D) init3D();
-reset(); resize(); if (HAS3D) begin(); else showOverlay();
+reset(); resize(); if (HAS3D) begin(); else showOverlay(); draw(); $('loading').remove();
 audioInit();
 let last = performance.now();
 function frame(now) {
