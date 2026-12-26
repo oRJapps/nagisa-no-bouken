@@ -182,6 +182,12 @@ body,canvas{user-select:none;-webkit-user-select:none}
 </head>
 <body>
 <canvas id="game"></canvas>
+<style>#links{display:none;position:fixed;left:10px;bottom:8px;z-index:6;flex-direction:column;gap:2px;font-size:13px}
+#links a{color:#fff;background:rgba(60,35,10,.82);padding:5px 10px;border-radius:8px;text-decoration:none;font-weight:700} body:has(#overlay.h) #links{display:flex}</style>
+<nav id="links" aria-label="このサイトについて"><a href="guide.html">くわしい遊び方・運営者情報</a><a href="privacy.html">プライバシーポリシー</a></nav>
+<script>document.getElementById('links').addEventListener('keydown',function(e){e.stopPropagation()})</script>
+<noscript><p>「なぎさの冒険」は、押しているあいだだけ橋がのびる、無料のブラウザゲームです。遊ぶには JavaScript を有効にしてください。<a href="guide.html">遊び方</a></p></noscript>
+
 <div id="pops"><div id="hit" hidden><div class="hbar"></div><b></b></div></div>
 <div id="cutin"><div class="rays"><i></i></div><div class="band"><i></i></div><div class="who"><div><img src="images/success1.webp" alt=""><b></b></div></div><div class="flash"></div></div>
 <div id="startfx"><b>START!</b></div>
