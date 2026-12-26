@@ -18,5 +18,8 @@ th{background:#f6deb0;font-weight:900} td i{display:inline-block;width:14px;heig
 table.s{max-width:420px} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
 .cards a{display:block;background:#fffaf0;border:2px solid #c9a15f;border-radius:12px;padding:12px 16px;text-decoration:none;color:#4a2c17;font-size:15px;line-height:1.7} .cards a:hover{background:#fff}
 .cards b{display:block;font-size:18px;font-weight:900;color:#8a3b0c;text-decoration:underline;text-underline-offset:4px}
-.ad{margin:48px 0 0;text-align:center;overflow:hidden} .ad small{display:block;font-size:12px;margin-bottom:4px}
+.ad{margin:48px 0 0;text-align:center;overflow:hidden} .start{display:flex;flex-direction:column} .start figure{margin:16px 0 0} .start .play{align-self:center}
+@media (max-width:600px){.start .play{order:-1;margin:12px auto 0}} /* スマホでは、画面の下に出る広告にボタンがかからないよう、絵より上に置く */
+@media (max-width:351px){.ad{margin-left:-16px;margin-right:-16px}} /* 幅320の広告が、余白のぶんはみ出さないように */
+.ad small{display:block;font-size:12px;margin-bottom:4px}
 footer{background:#5b3a20;color:#fff;text-align:center;font-size:14px;padding:22px 16px} footer a{color:#ffe3a6;display:inline-block;padding:4px 8px}
