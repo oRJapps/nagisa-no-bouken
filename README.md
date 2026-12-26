@@ -18,7 +18,7 @@
 
 - キャラクターの絵：画像生成AI（Gemini）で作成
 - 音楽：ACE Music で作成
-- 花火の音：Mirli（Stable Audio 3.0 SFX）で作成
+- 花火の音：プログラムの計算で作成（録音や AI の素材は不使用）
 - 3D表示：[three.js](https://threejs.org/)（MIT License、`vendor/three-LICENSE.txt`）
 
 © BG（three.js を除く。無断での転載・再配布はご遠慮ください）
