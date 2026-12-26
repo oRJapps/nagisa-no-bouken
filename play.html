@@ -183,13 +183,7 @@ body,canvas{user-select:none;-webkit-user-select:none}
 </head>
 <body>
 <canvas id="game"></canvas>
-<style>#links{display:none;position:fixed;left:10px;bottom:8px;z-index:6;flex-direction:column;gap:6px;font-size:13px}
-#links a{color:#fff;background:rgba(60,35,10,.82);padding:7px 12px;border-radius:8px;text-decoration:none;font-weight:700} body:has(#overlay.h) #links{display:flex}
-@media (max-height:480px){#links{left:4px;bottom:4px;gap:4px;font-size:11px} #links a{padding:5px 7px}}</style>
-<nav id="links" aria-label="このサイトについて"><a href="./">トップページ</a><a href="guide.html">くわしい遊び方</a></nav>
-<script>document.getElementById('links').addEventListener('keydown',function(e){e.stopPropagation()})</script>
 <noscript><p>「なぎさの冒険」は、押しているあいだだけ橋がのびる、無料のブラウザゲームです。遊ぶには JavaScript を有効にしてください。<a href="guide.html">遊び方</a></p></noscript>
-
 <div id="pops"><div id="hit" hidden><div class="hbar"></div><b></b></div></div>
 <div id="cutin"><div class="rays"><i></i></div><div class="band"><i></i></div><div class="who"><div><img src="images/success1.webp" alt=""><b></b></div></div><div class="flash"></div></div>
 <div id="startfx"><b>START!</b></div>
@@ -200,7 +194,7 @@ body,canvas{user-select:none;-webkit-user-select:none}
 </div>
 <div id="overlay"><div class="card" id="card"></div></div>
 <button id="quitBtn" type="button" hidden>やめる</button>
-<div id="quitAsk" role="dialog" aria-label="やめますか？" hidden><div class="scard"><h1>やめますか？</h1><p>スタート画面にもどります</p><div class="row"><button id="quitNo" type="button">つづける</button><button id="quitYes" type="button">やめる</button></div></div></div>
+<div id="quitAsk" role="dialog" aria-label="やめますか？" hidden><div class="scard"><h1>やめますか？</h1><p>トップページにもどります</p><div class="row"><button id="quitNo" type="button">つづける</button><button id="quitYes" type="button">やめる</button></div></div></div>
 <button id="bgmBtn" class="off" type="button" aria-pressed="false">BGM OFF</button>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/scenery.js"></script>
@@ -512,7 +506,7 @@ function setQuitAsk(on) {
 function quitPress() { if (state === 'over') toTitle(); else if (state !== 'title') setQuitAsk(true); }
 function toTitle() {
   toneStop(); whistleStop(); saveBest();
-  reset(); state = 'title'; helpOpen = ''; titleAt = performance.now(); setQuitAsk(false);
+  location.replace('./');
 }
 
 function press() {
@@ -1337,12 +1331,13 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'Enter') release(); });
 addEventListener('resize', resize);
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 for (const n of ['pointerdown', 'pointerup', 'touchend', 'keydown']) addEventListener(n, audioWake);
 document.addEventListener('visibilitychange', () => { if (ac) { if (document.hidden) ac.suspend(); else audioWake(); } });
 
 const preload = ['success1', 'success2', 'success3', 'fail1', 'fail2'].map(n => { const i = new Image(); i.src = 'images/' + n + '.webp'; return i; });
 if (HAS3D) init3D();
-reset(); resize(); showOverlay();
+reset(); resize(); if (HAS3D) begin(); else showOverlay();
 audioInit();
 let last = performance.now();
 function frame(now) {
@@ -1357,7 +1352,5 @@ window.game = {
   info: () => ({state, cur, score, timeLeft, overReason, len: bridge.len, next: cliffs[cur + 1], pivot: pivotX(), h: cliffs[cur].h}),
 };
 </script>
-<script>(function(){var h=location.hash;if(h!=='#start'&&h!=='#score')return;history.replaceState(null,'',location.pathname);
-if(h==='#score')uiPress('scoreBtn');else requestAnimationFrame(function(){requestAnimationFrame(function(){if(state==='title')begin()})})})()</script>
 </body>
 </html>

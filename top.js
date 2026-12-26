@@ -9,7 +9,7 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   // 絵の文字のとおり、スペースキーでも始める（ページの一番上にいて、ボタンなどを選んでいない時だけ。下では、いつもどおりスクロールする）
   addEventListener('keydown', function (e) {
-    if (e.code === 'Space' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey && e.target === document.body && scrollY < 40 && !dlg.open) { e.preventDefault(); location.href = 'play.html#start'; }
+    if (e.code === 'Space' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey && e.target === document.body && scrollY < 40 && !dlg.open) { e.preventDefault(); location.href = 'play.html'; }
   });
   // BGM：押した時に初めて曲を読み込む。ON・OFF はゲームにも引きつぐ
   var b = $('bgm'), ac = null, gain = null, on = false, loading = false;
