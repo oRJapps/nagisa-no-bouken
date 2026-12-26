@@ -1357,5 +1357,7 @@ window.game = {
   info: () => ({state, cur, score, timeLeft, overReason, len: bridge.len, next: cliffs[cur + 1], pivot: pivotX(), h: cliffs[cur].h}),
 };
 </script>
+<script>(function(){var h=location.hash;if(h!=='#start'&&h!=='#score')return;history.replaceState(null,'',location.pathname);
+if(h==='#score')uiPress('scoreBtn');else requestAnimationFrame(function(){requestAnimationFrame(function(){if(state==='title')begin()})})})()</script>
 </body>
 </html>
