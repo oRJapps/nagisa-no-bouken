@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<!-- v63 -->
+<!-- v64 -->
 <style>
 html,body{margin:0;height:100%;background:#5b7590;overflow:hidden;font-family:"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif}
 canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -399,8 +399,11 @@ function fxUpdate(dt) {
   }
 }
 function fxBuild() {
-  const tex = new THREE.TextureLoader().load(window.NAGISA_CLOUD); tex.colorSpace = THREE.SRGBColorSpace;
-  fxCloud = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false}));
+  fxCloud = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshBasicMaterial({transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false}));
+  const img = new Image(); img.onload = () => {
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d', {willReadFrequently: true}).drawImage(img, 0, 0);
+    fxCloud.material.map = pixTex(c, true); fxCloud.material.needsUpdate = true;
+  }; img.src = window.NAGISA_CLOUD;
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(FIRE_MAX * 3), 3));
   geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(FIRE_MAX * 3), 3));
@@ -409,7 +412,7 @@ function fxBuild() {
     gr.addColorStop(0, '#fff'); gr.addColorStop(0.35, 'rgba(255,255,255,0.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr; g.fillRect(0, 0, s, s);
   });
-  fxFire = new THREE.Points(geo, new THREE.PointsMaterial({map: new THREE.CanvasTexture(dot), size: 7, sizeAttenuation: false, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, fog: false, toneMapped: false}));
+  fxFire = new THREE.Points(geo, new THREE.PointsMaterial({map: pixTex(dot), size: 7, sizeAttenuation: false, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, fog: false, toneMapped: false}));
   for (const o of [fxCloud, fxFire]) { o.layers.set(2); o.frustumCulled = false; o.visible = false; scene.add(o); }
 }
 const fxColor = new THREE.Color();
@@ -785,10 +788,16 @@ const LOG_R = 6;
 function noise3(x, y, z) {
   return Math.sin(x * 0.050 + y * 0.031 + 1.7) * 0.5 + Math.sin(z * 0.043 - y * 0.022 + 4.1) * 0.35 + Math.sin((x + z) * 0.11 + y * 0.07) * 0.15;
 }
-function paintCanvas(size, paint) { const c = document.createElement('canvas'); c.width = c.height = size; paint(c.getContext('2d'), size); return c; }
+function pixTex(c, color) {
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  const t = new THREE.DataTexture(new Uint8Array(d.buffer), c.width, c.height);
+  t.flipY = true; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+  if (color) { t.colorSpace = THREE.SRGBColorSpace; t.isVideoTexture = true; t.update = () => {}; }
+  t.needsUpdate = true; return t;
+}
+function paintCanvas(size, paint) { const c = document.createElement('canvas'); c.width = c.height = size; paint(c.getContext('2d', {willReadFrequently: true}), size); return c; }
 function texOf(canvas, color) {
-  const t = new THREE.CanvasTexture(canvas); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
-  if (color) t.colorSpace = THREE.SRGBColorSpace;
+  const t = pixTex(canvas, color); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
   return t;
 }
 function paintRock(g, s) {
@@ -823,7 +832,7 @@ function pxNoise(x, y, n, seed) {
 }
 function paintSky() {
   const w = 512, hh = 256, c = document.createElement('canvas'); c.width = w; c.height = hh;
-  const g = c.getContext('2d'), im = g.createImageData(w, hh), mix = (a, b, t) => a + (b - a) * t;
+  const g = c.getContext('2d', {willReadFrequently: true}), im = g.createImageData(w, hh), mix = (a, b, t) => a + (b - a) * t;
   for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) {
     let n = 0, amp = 0.5;
     for (let o = 0, f = 4; o < 5; o++, f *= 2, amp *= 0.5) n += amp * pxNoise(x / w * f, y / hh * f * 1.6, f, o);
@@ -833,7 +842,7 @@ function paintSky() {
     im.data[p + 3] = 255;
   }
   g.putImageData(im, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
+  const t = pixTex(c, true); t.wrapS = THREE.RepeatWrapping;
   return t;
 }
 function makeMountains() {
@@ -961,7 +970,7 @@ function init3D() {
 
 function paintFace(kind) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
-  const g = c.getContext('2d'), line = '#4b2c50', cx = 512, ey = 296;
+  const g = c.getContext('2d', {willReadFrequently: true}), line = '#4b2c50', cx = 512, ey = 296;
   g.fillStyle = '#ffe3d4'; g.fillRect(0, 0, 1024, 512); g.lineCap = g.lineJoin = 'round';
   const curve = (w, col, ...q) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(q[0], q[1]); g.quadraticCurveTo(q[2], q[3], q[4], q[5]); g.stroke(); };
   for (const s of [-1, 1]) {
@@ -1004,7 +1013,7 @@ function paintFace(kind) {
     g.fillStyle = '#b9405a'; g.beginPath(); g.moveTo(cx - w, my - 5); g.quadraticCurveTo(cx, my + 3, cx + w, my - 5); g.quadraticCurveTo(cx, my + h, cx - w, my - 5); g.fill();
     g.fillStyle = '#ff9aa8'; g.beginPath(); g.ellipse(cx, my + h * 0.3, w * 0.4, h * 0.12, 0, 0, 7); g.fill();
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  const t = pixTex(c, true); t.anisotropy = 4; return t;
 }
 
 const HAIR0 = 0xb7a2f2, HAIR1 = 0xff9fcf;
@@ -1077,6 +1086,8 @@ function makeHero() {
   for (let i = 0; i < fp.count; i++) { const y = fp.getY(i) / HR, k = y < 0 ? 1 - 0.20 * y * y : 1; fp.setXYZ(i, fp.getX(i) * k, fp.getY(i) * 0.97, fp.getZ(i) * k * 0.98); }
   fg.computeVertexNormals();
   const face = new THREE.Mesh(fg, toon({map: faces.normal, emissiveMap: faces.normal, emissive: 0xffffff, emissiveIntensity: 0.32}));
+  face.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>',
+    'vec3 em = texture2D(emissiveMap, vEmissiveMapUv).rgb; totalEmissiveRadiance *= mix(pow(em * 0.9478672986 + 0.0521327014, vec3(2.4)), em * 0.0773993808, vec3(lessThanEqual(em, vec3(0.04045))));'); };
   face.position.y = HY; face.castShadow = true; head.add(face);
   const faceInk = new THREE.Mesh(fg, ink); faceInk.position.y = HY; head.add(faceInk);
   for (const s of [1, -1]) add(head, ball, SKIN, [0, HY - 1.5, s * 10], [1.6, 2.2, 1]);
