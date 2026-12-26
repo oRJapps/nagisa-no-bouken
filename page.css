@@ -26,10 +26,10 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #
 .play:hover::after{filter:brightness(1.09) saturate(1.1)} .play:active{translate:0 2px}
 
 /* 最初の絵：ゲームのスタート画面と同じ物。たて横の比を変えず、案内と丸太をのぞいた高さに収める */
-.hero{position:relative;background:#fae9ca;display:flex;justify-content:center;overflow:hidden}
+.hero{position:relative;background:linear-gradient(rgba(20,16,62,.12),rgba(20,16,62,.28)),url(img/dusk.webp) 50% 78%/cover #2a2362;display:flex;justify-content:center;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .stage{--log:clamp(40px,5.4vw,78px);position:relative;container-type:inline-size;width:min(100%,max(480px,calc((100vh - 56px - var(--log))*1.7778)));width:min(100%,max(480px,calc((100svh - 56px - var(--log))*1.7778)))}
-.stage .st{width:100%} .stage .go{position:absolute;left:32.44%;top:69.312%;width:34.97%;pointer-events:none;animation:hikaru 2.2s ease-in-out infinite}
+.stage .st{width:100%;filter:drop-shadow(0 6px 22px rgba(10,8,40,.55))} .stage .c{position:absolute;left:50%;bottom:.35%;translate:-50% 0;font-size:max(9px,.95cqw);line-height:1;color:#fff;text-shadow:0 0 4px #1a1650,0 0 2px #1a1650;pointer-events:none} .stage .go{position:absolute;left:32.44%;top:69.312%;width:34.97%;pointer-events:none;animation:hikaru 2.2s ease-in-out infinite}
 @keyframes hikaru{0%,100%{opacity:0}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.stage .go{animation:none;opacity:0}}
 .stage .b{position:absolute;border-radius:999px;text-decoration:none} .stage .b::after{content:"";position:absolute;inset:-4px 0}
