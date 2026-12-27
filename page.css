@@ -69,6 +69,13 @@ p,li,figcaption,td{word-break:auto-phrase;line-break:strict} /* 言葉のとち�
 .steps b{display:block;font-size:clamp(52px,7.4vw,104px);line-height:1.15;color:var(--gold);text-shadow:0 0 30px rgba(255,157,92,.6)}
 .steps p{font-size:18px;max-width:22em;margin:10px 0 0}
 
+/* CM：押すまで動画を読みこまない */
+.cm{max-width:1008px;padding-top:72px;padding-bottom:8px} .cm h2{text-align:center} .cm .photo{margin-top:34px} .cm .photo figcaption{text-align:center} .cm .play{margin:34px auto 0}
+.film{position:relative;aspect-ratio:16/9;background:#0c1338} .film video{display:block;width:100%;height:100%}
+.go2{position:absolute;left:81%;top:47%;translate:-50% -50%;width:clamp(68px,11vw,108px);aspect-ratio:1;padding:0;border:4px solid #7a3f12;border-radius:50%;background:linear-gradient(#fff3c9,#ffd37d 42%,#f2a94a);box-shadow:0 6px 24px rgba(5,8,36,.6);cursor:pointer}
+.go2::before{content:"";position:absolute;left:54%;top:50%;translate:-50% -50%;width:36%;height:42%;background:#7a3f12;clip-path:polygon(0 0,100% 50%,0 100%)}
+.go2:hover{filter:brightness(1.08)} .go2:focus-visible{outline:4px solid #fff;outline-offset:3px} .go2[hidden]{display:none}
+
 /* 橋がかかる仕掛け。動かない時は、かかり終わった橋が見える */
 .span{--g:clamp(150px,29vw,410px);--t:clamp(17px,1.9vw,27px);--y:150px;--w:clamp(58px,7vw,100px);position:relative;height:calc(var(--g) + var(--y) + 74px);margin:24px 0 0}
 .span>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%;-webkit-mask:linear-gradient(transparent,#000 34%,#000 72%,transparent);mask:linear-gradient(transparent,#000 34%,#000 72%,transparent)}
@@ -141,7 +148,7 @@ footer{background:var(--abyss);text-align:center;font-size:16px;padding:34px 16p
 .top div{padding:4px 16px;column-gap:20px} .top a.logo{width:100%;min-height:44px}
 .deck{height:38px;background-size:max(112%,590px) 100%}}
 @media (max-width:700px){
-.ch{padding:68px 20px 24px} .ghost{top:26px}
+.ch{padding:68px 20px 24px} .ghost{top:26px} .cm{padding:44px 20px 0} .cm .photo{margin-top:22px}
 .steps{margin-top:34px;gap:52px} .steps li,.steps li:nth-child(even){grid-template-columns:1fr;gap:14px} .steps li:nth-child(even) .photo{order:0}
 .photo{padding:12px;border-image-width:22px} .steps p,.two p{font-size:17px}
 .two,.gift{grid-template-columns:1fr;gap:30px} .gift div+div{margin-top:14px} .mato{border-width:5px;margin-top:30px}

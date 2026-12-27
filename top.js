@@ -1,4 +1,4 @@
-// トップページのスタート画面：「BGM」と「スコア」のボタン（どちらも、ゲームの画面と同じ保存場所を使う）
+// トップページ：CM の再生と、スタート画面の「BGM」「スコア」のボタン（どちらも、ゲームの画面と同じ保存場所を使う）
 (function () {
   var $ = function (id) { return document.getElementById(id); }, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   // スコア：ベストの記録を、この場で見せる
@@ -33,5 +33,10 @@
     on = !on; try { localStorage.setItem('nagisaBgm', on ? 'on' : 'off'); } catch (e) {}
     if (on && !gain) load(); else { if (on) ac.resume(); show(); }
   });
+  // CM：絵の上の大きなボタンで始める（なぎさの顔にかからない、右の空の所）。始めるまで、下の操作の帯は出さない。CM の音と重ならないように、BGM は止める（ゲームに引きつぐ設定は変えない）
+  var v = $('cmv'), go = $('cmgo');
+  go.hidden = false; v.controls = false;
+  go.addEventListener('click', function () { var p = v.play(); if (p) p.catch(function () { v.controls = true; }); v.focus(); });
+  v.addEventListener('play', function () { go.hidden = true; v.controls = true; if (on) { on = false; show(); } });
   document.addEventListener('visibilitychange', function () { if (ac) { if (document.hidden) ac.suspend(); else ac.resume(); } });
 })();
